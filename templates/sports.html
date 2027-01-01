@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="15">
   <title>{{ sport_name }} | Society Sport</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
@@ -19,12 +18,21 @@
     {% set live = matches | selectattr("status", "equalto", "Live") | list %}
     {% set upcoming = matches | selectattr("status", "equalto", "Upcoming") | list %}
       {% for game in live %}
+        <script>
+          setInterval(async () => {
+            const response = await fetch("/match/{{ game.id }}");
+            if (!response.ok) return;
+            const data = await response.json();
+            document.getElementById("home-score").textContent = data.score_a;
+            document.getElementById("away-score").textContent = data.score_b;
+          }, 3000);
+        </script>
         <p class="status"><span class="dot"></span> {{ game.status }}</p>
         <h1>{{ sport_name }}</h1>
         <div class="scoreboard">
           <div class="team">{{ game.team_a }}</div>
           <div class="score">
-            <span>{{ game.score_a }}</span><i></i><span>{{ game.score_b }}</span>
+            <span id="home-score">{{ game.score_a }}</span><i></i><span id="away-score">{{ game.score_b }}</span>
           </div>
           <div class="team">{{ game.team_b }}</div>
         </div>

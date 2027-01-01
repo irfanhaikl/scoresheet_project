@@ -6,7 +6,7 @@
   <title>Society Sport Live</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
-  <script src="/static/update_score.js"></script>
+  <script src="/static/update_score.js" defer></script>
 </head>
 <body>
   <header class="top">
@@ -23,26 +23,28 @@
       <p class="status"><span class="dot"></span> <span id="match-status">Not started</span></p>
       <h1>{{ sport_name }}</h1>
 
+      {% set live = matches | selectattr("status", "equalto", "Live") | list %}
+      {% for game in live %}
       <div class="score">
         <div class="side">
-          <div class="team">Team A</div>
-          <span id="home-score">0</span>
-          <div class="controls">
-            <button onclick="incrementHomeScore()">+1</button>
-            <button onclick="decrementHomeScore()">-1</button>
-          </div>
+          <div class="team">{{ game.team_a }}</div>
+          <span id="home-score">{{ game.score_a }}</span>
+          <button onclick="updateScore({{ game.id }}, 'a', 1)">+1</button>
+          <button onclick="updateScore({{ game.id }}, 'a', -1)">-1</button>
         </div>
 
         <i></i>
 
         <div class="side">
-          <div class="team">Team B</div>
-          <span id="away-score">0</span>
-          <div class="controls">
-            <button onclick="incrementAwayScore()">+1</button>
-            <button onclick="decrementAwayScore()">-1</button>
-          </div>
+          <div class="team">{{ game.team_b }}</div>
+          <span id="away-score">{{ game.score_b }}</span>
+          <button onclick="updateScore({{ game.id }}, 'b', 1)">+1</button>
+          <button onclick="updateScore({{ game.id }}, 'b', -1)">-1</button>
         </div>
+         {% else %}
+         <h1>{{ sport_name }}</h1>
+        <p>No match is being played right now.</p>
+        {% endfor %}
       </div>
 
       <div class="controls">

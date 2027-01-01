@@ -2,8 +2,8 @@ var home_score = 0;
 var away_score = 0;
 
 function updateScoreboard() {
-    document.getElementById("home-score").innerHTML = home_score;
-    document.getElementById("away-score").innerHTML = away_score;
+    document.getElementById("home-score").textContent = home_score;
+    document.getElementById("away-score").textContent = away_score;
 }
 
 function incrementHomeScore() {
@@ -69,4 +69,19 @@ function pauseClock() {
   elapsed += Date.now() - startedAt;
   startedAt = null;
   showTime();
+}
+
+async function updateScore(matchId, team, change) {
+  const response = await fetch("/update-score", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ match_id: matchId, team, change })
+  });
+  if (!response.ok || response.redirected) {
+    alert("Score not saved. Check you are logged in.");
+    return;
+  }
+  const data = await response.json();
+  document.getElementById("home-score").textContent = data.score_a;
+  document.getElementById("away-score").textContent = data.score_b;
 }
