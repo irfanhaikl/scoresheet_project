@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Society Sport Live</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="update_score.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/update_score.js"></script>
 </head>
 <body>
   <header class="top">
@@ -21,11 +21,11 @@
   <main>
     <section id="live" class="hero">
       <p class="status"><span class="dot"></span> <span id="match-status">Not started</span></p>
-      <h1>Football, Bracket 1</h1>
+      <h1>{{ sport_name }}</h1>
 
       <div class="score">
         <div class="side">
-          <div class="team">Team 1</div>
+          <div class="team">Team A</div>
           <span id="home-score">0</span>
           <div class="controls">
             <button onclick="incrementHomeScore()">+1</button>
@@ -36,7 +36,7 @@
         <i></i>
 
         <div class="side">
-          <div class="team">Team 2</div>
+          <div class="team">Team B</div>
           <span id="away-score">0</span>
           <div class="controls">
             <button onclick="incrementAwayScore()">+1</button>
@@ -56,26 +56,13 @@
     </section>
 
     <section id="fixtures">
-      <h2>Fixtures and results</h2>
+      <h2>Fixtures</h2>
+      {% set upcoming = matches | selectattr("status", "equalto", "Upcoming") | list %}
       <ul class="matches">
-        <li><span>Netball</span><strong>Hawks 34 : 29 Wolves</strong><em>Full time</em></li>
-        <li><span>Basketball</span><strong>Titans v Hawks</strong><em>Today 18:00</em></li>
-        <li><span>Football</span><strong>Wolves v Falcons</strong><em>Sat 14:00</em></li>
+        {% for match in upcoming %}
+          <li><span>{{ match.time }}</span><strong>{{ match.team_a }} v {{ match.team_b }}</strong></li>
+        {% endfor %}
       </ul>
-    </section>
-
-    <section id="table">
-      <h2>League table</h2>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
-          <tbody>
-            <tr><td>Falcons</td><td>8</td><td>6</td><td>1</td><td>1</td><td>19</td></tr>
-            <tr><td>Titans</td><td>8</td><td>5</td><td>1</td><td>2</td><td>16</td></tr>
-            <tr><td>Wolves</td><td>8</td><td>3</td><td>2</td><td>3</td><td>11</td></tr>
-          </tbody>
-        </table>
-      </div>
     </section>
   </main>
 

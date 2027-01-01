@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sports | Society Sport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .sports { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .sports a { display: flex; justify-content: space-between; padding: 1.5rem; background: var(--pitch); color: #fff; border-left: 8px solid var(--volt); font: italic 800 1.8rem "Barlow Condensed", sans-serif; }
+    .sports a:hover { background: var(--volt); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('home') }}">Society Sport</a>
+  </header>
+  <main>
+    <section>
+      <h2>Choose a sport</h2>
+      <ul class="sports">
+        {% for sport_id, sport_name in sports.items() %}
+          <li><a href="{{ url_for('sport_page', sport_id=sport_id) }}">{{ sport_name }} <span aria-hidden="true">→</span></a></li>
+        {% else %}
+          <li>No sports are listed yet.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

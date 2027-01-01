@@ -88,3 +88,4 @@ footer { text-align: center; padding: 2rem; }
 .score { justify-content: center; margin-top: 1rem; }
 .sides { display: flex; flex-direction: column; align-items: center; }
 .sides .controls { flex-wrap: nowrap; margin: .75rem 0 0; }
+

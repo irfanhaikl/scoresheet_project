@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="15">
+  <title>{{ sport_name }} | Society Sport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('home') }}">Society Sport</a>
+    <nav><a href="{{ url_for('home') }}">All sports</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+    {% set live = matches | selectattr("status", "equalto", "Live") | list %}
+    {% set upcoming = matches | selectattr("status", "equalto", "Upcoming") | list %}
+      {% for game in live %}
+        <p class="status"><span class="dot"></span> {{ game.status }}</p>
+        <h1>{{ sport_name }}</h1>
+        <div class="scoreboard">
+          <div class="team">{{ game.team_a }}</div>
+          <div class="score">
+            <span>{{ game.score_a }}</span><i></i><span>{{ game.score_b }}</span>
+          </div>
+          <div class="team">{{ game.team_b }}</div>
+        </div>
+      {% else %}
+        <h1>{{ sport_name }}</h1>
+        <p>No match is being played right now.</p>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Upcoming matches</h2>
+      <ul class="matches">
+        {% for game in upcoming %}
+          <li><span>{{ game.time }}</span><strong>{{ game.team_a }} v {{ game.team_b }}</strong></li>
+        {% else %}
+          <li>No upcoming matches yet.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="table">
+      <h2>League table</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
+          <tbody>
+            <tr><td>Falcons</td><td>8</td><td>6</td><td>1</td><td>1</td><td>19</td></tr>
+            <tr><td>Titans</td><td>8</td><td>5</td><td>1</td><td>2</td><td>16</td></tr>
+            <tr><td>Wolves</td><td>8</td><td>3</td><td>2</td><td>3</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
