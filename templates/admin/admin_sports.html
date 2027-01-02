@@ -29,8 +29,10 @@
         <div class="side">
           <div class="team">{{ game.team_a }}</div>
           <span id="home-score">{{ game.score_a }}</span>
-          <button onclick="updateScore({{ game.id }}, 'a', 1)">+1</button>
-          <button onclick="updateScore({{ game.id }}, 'a', -1)">-1</button>
+          <div class="controls">
+            <button onclick="updateScore({{ game.id }}, 'a', 1)">+1</button>
+            <button onclick="updateScore({{ game.id }}, 'a', -1)">-1</button>
+          </div>
         </div>
 
         <i></i>
@@ -38,8 +40,10 @@
         <div class="side">
           <div class="team">{{ game.team_b }}</div>
           <span id="away-score">{{ game.score_b }}</span>
-          <button onclick="updateScore({{ game.id }}, 'b', 1)">+1</button>
-          <button onclick="updateScore({{ game.id }}, 'b', -1)">-1</button>
+          <div class="controls">
+            <button onclick="updateScore({{ game.id }}, 'b', 1)">+1</button>
+            <button onclick="updateScore({{ game.id }}, 'b', -1)">-1</button>
+          </div>
         </div>
          {% else %}
          <h1>{{ sport_name }}</h1>
@@ -47,14 +51,15 @@
         {% endfor %}
       </div>
 
-      <div class="controls">
-        <button onclick="startClock()">Start</button>
-        <button onclick="resetScores()">Reset</button>
-      </div>
-
-      <div id="finalise-button">
-        <button onclick="finaliseScores()">FINALISE</button>
-      </div>
+        {%for game in live %}
+        <div class="controls">
+            <button onclick="startClock()">Start</button>
+            <button onclick="resetScore({{ game.id }})">Reset</button>
+        </div>
+        {% endfor %}
+        <div id="finalise-button">
+          <button onclick="finaliseScores()">FINALISE</button>
+        </div>
     </section>
 
     <section id="fixtures">

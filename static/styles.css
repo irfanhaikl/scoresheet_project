@@ -81,7 +81,7 @@ footer { text-align: center; padding: 2rem; }
   html { scroll-behavior: auto; }
 }
 
-.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1rem 0; }
 .controls button { min-height: 44px; padding: .5rem 1rem; font: 600 1rem Barlow, sans-serif; background: var(--volt); color: var(--ink); border: 0; cursor: pointer; }
 #finalise-button button { min-height: 44px; padding: .5rem 1rem; font: 600 1rem Barlow, sans-serif; background: var(--finalise); color: #10201a; border: 0; cursor: pointer; }
 

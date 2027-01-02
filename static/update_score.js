@@ -85,3 +85,19 @@ async function updateScore(matchId, team, change) {
   document.getElementById("home-score").textContent = data.score_a;
   document.getElementById("away-score").textContent = data.score_b;
 }
+
+async function resetScore(matchId) {
+  if (!confirm("Reset both scores to 0?")) return;
+
+  const response = await fetch("/reset-score", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ match_id: matchId })
+  });
+ /* if (!response.ok || response.redirected) {
+    alert("Score not reset. Check you are logged in.");
+    return;
+  }*/
+  document.getElementById("home-score").textContent = 0;
+  document.getElementById("away-score").textContent = 0;
+}

@@ -86,6 +86,20 @@ def update_score():
 
     return jsonify({"error": "Match not found"}), 404
 
+@app.route("/reset-score", methods=["POST"])
+def reset_score():
+    data = request.get_json()
+    match_id = data.get("match_id")
+
+    for sport_matches in matches.values():
+        for match in sport_matches:
+            if match["id"] == match_id:
+                match["score_a"] = 0
+                match["score_b"] = 0
+                return jsonify({"score_a": 0, "score_b": 0})
+
+    return jsonify({"error": "Match not found"}), 404
+
 @app.route("/match/<int:match_id>")
 def get_match(match_id):
     for sport_matches in matches.values():
